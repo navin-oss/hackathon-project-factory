@@ -20,7 +20,7 @@ SKILLS = [
 ]
 REQUIRED = [
     "README.md", "MASTER_PROMPT.md", "AGENTS.md", "CLAUDE.md", "LICENSE",
-    "PROJECT_PROGRESS.md", "CONTRIBUTING.md", "SECURITY.md",
+    "templates/PROJECT_PROGRESS.md", "CONTRIBUTING.md", "SECURITY.md",
     "ide-prompts/ANTIGRAVITY.md", "ide-prompts/CURSOR.md",
     "ide-prompts/CLAUDE_CODE.md",
     "prompts/01_PROJECT_PLANNER.md", "prompts/02_FRONTEND_ENGINEERING.md",
