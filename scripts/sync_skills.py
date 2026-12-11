@@ -24,7 +24,14 @@ def main() -> int:
     if not skills:
         print("No canonical skills found.")
         return 1
+    canonical_names = {skill.name for skill in skills}
     for target in TARGETS:
+        # Prune stale copies of renamed/removed skills so mirrors never drift.
+        if target.is_dir():
+            for existing in target.iterdir():
+                if existing.is_dir() and existing.name not in canonical_names:
+                    shutil.rmtree(existing)
+                    print(f"Pruned stale skill: {target.relative_to(ROOT)}/{existing.name}")
         for skill in skills:
             dest = target / skill.name
             dest.mkdir(parents=True, exist_ok=True)
