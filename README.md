@@ -1,166 +1,265 @@
-# Hackathon Project Factory
+<div align="center">
 
-A reusable, IDE-aware prompt and skill system for taking a hackathon idea from problem statement to a working, tested, deployable product and a presentation-ready submission.
+# 🏭 Hackathon Project Factory
 
-It is designed for **Google Antigravity, Cursor, and Claude Code**. The same project brief, engineering standards, and canonical skills are shared across tools, with thin tool-specific adapters.
+### Clone it. Paste one prompt. Ship a complete hackathon project — code, tests, deployment, demo, and slides.
 
-## What this repository provides
+An AI-powered hackathon development toolkit for **Google Antigravity**, **Cursor**, and **Claude Code**.
+One shared instruction system: a master prompt, 8 stage prompts, and 14 reusable agent skills —
+so every AI tool builds to the same standard, instead of one giant prompt trying to do everything.
 
-- A master orchestration prompt for the complete hackathon lifecycle.
-- Separate prompts for project planning, frontend, backend, AI/ML, integration, QA, deployment, and PowerPoint generation.
-- A common `AGENTS.md` instruction file.
-- IDE-specific instructions for Antigravity, Cursor, and Claude Code.
-- Reusable `SKILL.md` workflows for architecture, UI/UX, backend APIs, databases, GitHub, testing, security, deployment, presentations, and judging.
-- GitHub templates for issues and pull requests, plus a sample CI workflow.
-- A project brief template, acceptance-criteria template, API contract template, demo script template, and presentation outline.
-- A skill-sync script that mirrors canonical skills into native Cursor and Claude Code locations.
+[![Validate factory](https://github.com/navin-oss/hackathon-project-factory/actions/workflows/validate.yml/badge.svg)](https://github.com/navin-oss/hackathon-project-factory/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/navin-oss/hackathon-project-factory?style=social)](https://github.com/navin-oss/hackathon-project-factory/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/navin-oss/hackathon-project-factory?style=social)](https://github.com/navin-oss/hackathon-project-factory/network/members)
 
-## Quick start
+![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-supported-4285F4?logo=google&logoColor=white)
+![Cursor](https://img.shields.io/badge/Cursor-supported-000000?logo=cursor&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-supported-D97757?logo=anthropic&logoColor=white)
+![Skills](https://img.shields.io/badge/agent%20skills-14-8A2BE2)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-### 1. Clone this repository
+**[⚡ Quick Start](#-quick-start-60-seconds)** ·
+**[🧠 The 14 Skills](#-the-14-skills)** ·
+**[📋 Stage Prompts](#-copy-paste-stage-prompts)** ·
+**[🗂️ Repo Map](#️-repository-map)** ·
+**[❓ FAQ](#-faq)**
+
+</div>
+
+---
+
+## 🤔 Why this exists
+
+Every hackathon team asks an AI to "build my project" — and gets a pretty scaffold with dead buttons,
+fake data, no tests, and slides invented at 3 AM.
+
+This factory fixes the workflow, not just the prompt:
+
+| ❌ One giant prompt | ✅ Hackathon Project Factory |
+|---|---|
+| Agent guesses your requirements | 📄 A project brief is the single source of truth |
+| Everything generated in one uncontrolled pass | 🪜 Verifiable milestones, one vertical slice first |
+| Frontend and backend drift apart | 🔌 API contract agreed before parallel work |
+| "AI-powered" with invented accuracy | 🤖 AI only where it helps, measured, with fallbacks |
+| Slides full of fake metrics | 📊 Editable PPTX from your *real* screenshots and facts |
+| Works in one tool only | 🔀 Same skills in Antigravity, Cursor, and Claude Code |
+
+> **The rule that runs through everything:** never invent features, metrics, deployment URLs,
+> or test results. If it isn't verified, it isn't claimed.
+
+---
+
+## ⚡ Quick start (60 seconds)
 
 ```bash
 git clone https://github.com/navin-oss/hackathon-project-factory.git
 cd hackathon-project-factory
 ```
 
-### 2. Fill in your project brief
-
-Copy `templates/PROJECT_BRIEF.md` to your actual project workspace as `PROJECT_BRIEF.md` and fill in the known details. You can leave unknown choices blank and ask your AI agent to recommend them.
-
-At minimum, provide:
-
-- Hackathon problem statement and theme
-- Target users and the problem being solved
-- Required features and constraints
-- Team size, deadline, and judging criteria
-- Required technologies, if any
-- Whether AI/ML, hardware, APIs, or external services are required
-
-### 3. Synchronize skills
-
-Run this once after cloning or whenever you add/update canonical skills:
+**1. Fill in your brief** — copy the template and add your problem statement, judging criteria, and deadline.
+Leave unknowns blank; the agent will recommend defaults instead of inventing facts.
 
 ```bash
-python scripts/sync_skills.py
+# macOS / Linux
+cp templates/PROJECT_BRIEF.md PROJECT_BRIEF.md
+
+# Windows PowerShell
+Copy-Item .\templates\PROJECT_BRIEF.md .\PROJECT_BRIEF.md
 ```
 
-This copies skills from `.agents/skills/` into `.cursor/skills/` and `.claude/skills/`. Antigravity reads the canonical `.agents/skills/` directory directly.
+**2. Sync the skills** into Cursor / Claude Code locations (Antigravity reads the canonical folder directly):
 
-### 4. Open the repository in your coding tool
+```bash
+python scripts/sync_skills.py     # Windows: py .\scripts\sync_skills.py
+python scripts/validate_factory.py
+```
 
-- **Google Antigravity:** open this folder as the workspace. Use `ide-prompts/ANTIGRAVITY.md`.
-- **Cursor:** open this folder in Agent mode. Use `ide-prompts/CURSOR.md`.
-- **Claude Code:** run `claude` from this folder. Use `ide-prompts/CLAUDE_CODE.md`.
+**3. Open the folder in your AI tool and paste the matching starter prompt:**
 
-Paste the matching prompt. Then provide the path to `PROJECT_BRIEF.md`.
+| Tool | Open | Paste |
+|---|---|---|
+| 🛰️ **Google Antigravity** | This folder as workspace | [`ide-prompts/ANTIGRAVITY.md`](ide-prompts/ANTIGRAVITY.md) |
+| 🖱️ **Cursor** | This folder, Agent mode | [`ide-prompts/CURSOR.md`](ide-prompts/CURSOR.md) |
+| 🤖 **Claude Code** | Run `claude` in this folder | [`ide-prompts/CLAUDE_CODE.md`](ide-prompts/CLAUDE_CODE.md) |
 
-### 5. Build in stages
+**4. Approve the plan, then let it build in stages.** That's it — the agent picks the right skill for each phase.
 
-Do not ask the agent to generate every file in one uncontrolled pass. Let it inspect the brief, propose the architecture, get approval for major choices, and then implement vertical slices in this order:
+> 💡 New here? Read the filled-in [example brief](examples/EXAMPLE_PROJECT_BRIEF.md) first to see what "good" looks like.
 
-1. Requirements and system architecture
-2. UI design system and frontend shell
-3. Backend, database, and API contracts
-4. One complete end-to-end user journey
-5. AI/ML or external integrations
-6. Testing, accessibility, security, and performance
-7. Deployment and observability
-8. README, demo script, and PowerPoint deck
+---
 
-The master prompt instructs the agent to continue through all stages, but to work in verifiable milestones and maintain a progress log.
+## 🔄 How it works
 
-## Recommended prompt entry points
+```mermaid
+flowchart LR
+    A["📄 PROJECT_BRIEF.md<br/>problem · users · rubric"] --> B["🧭 Master Prompt<br/>plan + architecture"]
+    B --> C["🎨 Frontend"]
+    B --> D["⚙️ Backend + DB"]
+    B --> E["🤖 AI/ML<br/>(only if it helps)"]
+    C --> F["🔗 Integration + QA<br/>real end-to-end test"]
+    D --> F
+    E --> F
+    F --> G["🚀 Deployment"]
+    F --> H["📊 PPTX + Demo Script"]
+    G --> I["🏆 Judge Review"]
+    H --> I
+```
+
+Not one mega-prompt — a **shared instruction system**:
+
+- 📄 **Brief** — the single source of truth for your hackathon
+- 🧭 **[Master prompt](MASTER_PROMPT.md)** — orchestrates the full lifecycle in milestones
+- 📋 **Stage prompts** — copy-paste prompts when you only need one phase
+- 🧠 **Skills** — 14 specialist `SKILL.md` workflows the agent loads per phase
+- 🔀 **IDE adapters** — thin native layers so Antigravity, Cursor, and Claude Code follow identical standards
+- ✅ **Validation** — a script + CI that checks structure and skill sync on every push
+
+More detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) · [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md)
+
+---
+
+## 🧠 The 14 skills
+
+Each skill is a self-contained `SKILL.md` with inputs, workflow, deliverables, quality checks, and guardrails.
+Canonical copies live in [`.agents/skills/`](.agents/skills/) and are mirrored to `.cursor/skills/` and `.claude/skills/`.
+
+| # | Skill | What it does |
+|---|---|---|
+| 1 | 🔍 [`project-discovery`](.agents/skills/project-discovery/SKILL.md) | Problem, users, scope, acceptance criteria |
+| 2 | 🏗️ [`system-architecture`](.agents/skills/system-architecture/SKILL.md) | Components, data flow, API contracts, decisions |
+| 3 | 🎨 [`frontend-design`](.agents/skills/frontend-design/SKILL.md) | Design system, responsive + accessible UI, real states |
+| 4 | ⚙️ [`backend-engineering`](.agents/skills/backend-engineering/SKILL.md) | APIs, auth, validation, business logic |
+| 5 | 🗄️ [`database-design`](.agents/skills/database-design/SKILL.md) | Schema, migrations, indexes, demo data |
+| 6 | 🤖 [`ai-ml-integration`](.agents/skills/ai-ml-integration/SKILL.md) | Model choice, evaluation, cost, fallbacks |
+| 7 | 🐙 [`github-workflow`](.agents/skills/github-workflow/SKILL.md) | Branches, commits, issues, PRs, CI |
+| 8 | 🧪 [`qa-testing`](.agents/skills/qa-testing/SKILL.md) | Unit / integration / e2e, honest test reporting |
+| 9 | 🔐 [`security-review`](.agents/skills/security-review/SKILL.md) | Secrets, auth, dependencies, privacy |
+| 10 | 🚀 [`deployment`](.agents/skills/deployment/SKILL.md) | Hosting, env vars, health checks, rollback |
+| 11 | 📊 [`presentation-deck`](.agents/skills/presentation-deck/SKILL.md) | Editable PPTX, speaker notes, slide QA |
+| 12 | 🎤 [`hackathon-demo`](.agents/skills/hackathon-demo/SKILL.md) | Demo script, rehearsal, fallback plan |
+| 13 | 🏆 [`judge-review`](.agents/skills/judge-review/SKILL.md) | Rubric scoring, top weaknesses, ranked fixes |
+| 14 | 📚 [`documentation`](.agents/skills/documentation/SKILL.md) | README, architecture/API docs that match reality |
+
+---
+
+## 📋 Copy-paste stage prompts
+
+Don't need the full factory run? Grab one phase at a time:
 
 | Goal | Prompt |
 |---|---|
-| Build the full project | `MASTER_PROMPT.md` |
-| Plan before coding | `prompts/01_PROJECT_PLANNER.md` |
-| Frontend only | `prompts/02_FRONTEND_ENGINEERING.md` |
-| Backend only | `prompts/03_BACKEND_ENGINEERING.md` |
-| AI/ML feature | `prompts/04_AI_ML_INTEGRATION.md` |
-| Connect frontend and backend | `prompts/05_INTEGRATION_AND_QA.md` |
-| Generate PPTX and pitch assets | `prompts/06_PRESENTATION_AND_PITCH.md` |
-| Deploy the application | `prompts/07_DEPLOYMENT.md` |
-| Review like a hackathon judge | `prompts/08_JUDGE_REVIEW.md` |
+| 🏭 Build the full project | [`MASTER_PROMPT.md`](MASTER_PROMPT.md) |
+| 🧭 Plan before coding | [`prompts/01_PROJECT_PLANNER.md`](prompts/01_PROJECT_PLANNER.md) |
+| 🎨 Frontend only | [`prompts/02_FRONTEND_ENGINEERING.md`](prompts/02_FRONTEND_ENGINEERING.md) |
+| ⚙️ Backend + database | [`prompts/03_BACKEND_ENGINEERING.md`](prompts/03_BACKEND_ENGINEERING.md) |
+| 🤖 Add an AI/ML feature | [`prompts/04_AI_ML_INTEGRATION.md`](prompts/04_AI_ML_INTEGRATION.md) |
+| 🔗 Integrate + test everything | [`prompts/05_INTEGRATION_AND_QA.md`](prompts/05_INTEGRATION_AND_QA.md) |
+| 📊 Generate PPTX + pitch package | [`prompts/06_PRESENTATION_AND_PITCH.md`](prompts/06_PRESENTATION_AND_PITCH.md) |
+| 🚀 Deploy it | [`prompts/07_DEPLOYMENT.md`](prompts/07_DEPLOYMENT.md) |
+| 🏆 Review like a judge | [`prompts/08_JUDGE_REVIEW.md`](prompts/08_JUDGE_REVIEW.md) |
 
-## Important operating rules
+Plus ready-to-fill [templates](templates/): project brief, acceptance criteria, API contract,
+demo script, presentation outline, README, architecture, and decision log.
 
-1. **The project brief is the source of truth.** Do not silently invent features, users, integrations, benchmark results, or capabilities.
-2. **Research changing APIs and platform instructions.** Check official documentation when using unfamiliar or version-sensitive dependencies.
-3. **Build a working vertical slice early.** A small working product is better than a large unfinished scaffold.
-4. **Use real integration, not fake buttons.** Every visible primary action must work or be clearly marked as a planned feature.
-5. **Never expose secrets.** Keep credentials in local environment variables; commit `.env.example`, never real `.env` files.
-6. **Do not fabricate proof.** Never invent deployment URLs, test results, GitHub badges, user numbers, model accuracy, or judge feedback.
-7. **Ask before irreversible actions.** Do not push, deploy, delete resources, change billing, or modify external services without explicit approval.
-8. **Keep the human in control.** Present important trade-offs and request approval for architecture, paid services, data collection, or risky operations.
+---
 
-## Repository map
+## 🛡️ Operating rules
+
+These are baked into [`AGENTS.md`](AGENTS.md) and every skill:
+
+1. **The brief is the source of truth.** No silently invented features, users, or metrics.
+2. **Working vertical slice first.** A small working product beats a large unfinished scaffold.
+3. **Real integration, not fake buttons.** Every primary action works or is labelled planned.
+4. **Never expose secrets.** `.env.example` with placeholders; real keys never enter git.
+5. **Never fabricate proof.** No invented URLs, accuracy, traction, or test results.
+6. **Ask before irreversible actions.** No pushing, deploying, deleting, or paid resources without approval.
+7. **Humans stay in control.** Trade-offs are presented; architecture and scope get approved.
+
+---
+
+## 🗂️ Repository map
 
 ```text
 .
-├── README.md
-├── MASTER_PROMPT.md
-├── AGENTS.md
-├── CLAUDE.md
-├── PROJECT_PROGRESS.md
-├── ide-prompts/
-│   ├── ANTIGRAVITY.md
-│   ├── CURSOR.md
-│   └── CLAUDE_CODE.md
-├── prompts/
-│   ├── 01_PROJECT_PLANNER.md
-│   ├── 02_FRONTEND_ENGINEERING.md
-│   ├── 03_BACKEND_ENGINEERING.md
-│   ├── 04_AI_ML_INTEGRATION.md
-│   ├── 05_INTEGRATION_AND_QA.md
-│   ├── 06_PRESENTATION_AND_PITCH.md
-│   ├── 07_DEPLOYMENT.md
-│   └── 08_JUDGE_REVIEW.md
-├── .agents/skills/             # Canonical, portable Agent Skills
-├── .agents/rules/              # Antigravity-specific workspace rules
-├── .cursor/rules/              # Cursor .mdc rules
-├── .cursor/skills/             # Synced Cursor skills
-├── .claude/skills/             # Synced Claude Code skills
-├── templates/
-│   ├── PROJECT_BRIEF.md
-│   ├── ACCEPTANCE_CRITERIA.md
-│   ├── API_CONTRACT.md
-│   ├── DEMO_SCRIPT.md
-│   ├── PRESENTATION_OUTLINE.md
-│   ├── PROJECT_README_TEMPLATE.md
-│   └── github/
+├── README.md                  # you are here
+├── MASTER_PROMPT.md           # end-to-end builder prompt
+├── AGENTS.md                  # shared instructions for every agent
+├── CLAUDE.md                  # Claude Code entry point
+├── ide-prompts/               # copy-paste starters: Antigravity · Cursor · Claude Code
+├── prompts/                   # 8 stage prompts (plan → judge review)
+├── .agents/skills/            # 14 canonical skills (Antigravity reads these)
+├── .agents/rules/             # Antigravity workspace rules
+├── .cursor/rules/ + skills/   # Cursor rules + synced skills
+├── .claude/skills/            # synced Claude Code skills
+├── templates/                 # brief, API contract, demo, deck, README, …
+├── examples/                  # a filled-in example brief
+├── docs/                      # how it works · tool comparison
 └── scripts/
-    ├── sync_skills.py
-    └── validate_factory.py
+    ├── sync_skills.py         # mirror canonical skills to Cursor/Claude
+    └── validate_factory.py    # verify structure + sync (also runs in CI)
 ```
 
-## Official tool documentation
+---
 
-- [Google Antigravity — Rules and workflows](https://antigravity.google/docs/rules-workflows/)
-- [Google Antigravity — Agent Skills](https://antigravity.google/docs/skills/)
-- [Google Antigravity — Prompting](https://antigravity.google/docs/learn/prompting/)
-- [Cursor — Agent best practices](https://cursor.com/blog/agent-best-practices)
-- [Claude Code — Skills](https://code.claude.com/docs/en/skills)
-- [Claude Code — Memory and project instructions](https://code.claude.com/docs/en/memory)
-- [GitHub Actions documentation](https://docs.github.com/en/actions)
-- [GitHub — Pull request standardization](https://docs.github.com/en/pull-requests/reference/managing-and-standardizing-pull-requests)
+## ❓ FAQ
 
-Tool support and file discovery can change between releases. Check the linked official docs if a skill or rule is not being detected.
+<details>
+<summary><b>Do I need all 14 skills at once?</b></summary>
 
-## Copy-paste starter (60 seconds)
+No. The agent loads the skill matching the current phase — planning, frontend, backend, testing, slides.
+You just paste one starter prompt and approve the plan.
+</details>
 
-1. Fill in `PROJECT_BRIEF.md` (copy from `templates/PROJECT_BRIEF.md`).
-2. Open this folder in **Google Antigravity**, **Cursor**, or **Claude Code**.
-3. Paste the matching starter from `ide-prompts/` — or paste `MASTER_PROMPT.md` directly.
-4. Approve the architecture/milestone plan, then let the agent build in stages and verify each stage.
+<details>
+<summary><b>Which AI tool should I use?</b></summary>
 
-Students: you do not need all 14 skills at once. The agent picks the skill that matches the current phase (planning, frontend, backend, AI/ML, testing, deployment, slides, judging).
+Whichever your team already has — Google Antigravity, Cursor, or Claude Code.
+The skills and standards are identical across all three. See [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md).
+</details>
 
-## Author
+<details>
+<summary><b>Does it generate my PowerPoint too?</b></summary>
 
-Built by [Navin Karavade](https://github.com/navin-oss) — AI/ML & backend-focused engineer. Contributions welcome; see `CONTRIBUTING.md`.
+Yes — the presentation prompt/skill generates an editable `.pptx` (plus PDF when tooling allows),
+speaker notes, a 3-minute pitch script, and judge Q&A, built from your real implementation
+and screenshots — never invented numbers.
+</details>
 
-## License
+<details>
+<summary><b>Is the project it builds mine?</b></summary>
 
-MIT — see `LICENSE`. Projects you build with this toolkit are yours; guidance on choosing their licence is in `templates/LICENSE_DECISION.md`.
+Yes. This toolkit is MIT-licensed; projects you build with it are yours.
+Guidance on choosing your project's licence: [templates/LICENSE_DECISION.md](templates/LICENSE_DECISION.md).
+Always check your hackathon's own rules on AI-generated code and IP.
+</details>
+
+<details>
+<summary><b>A skill or rule isn't being detected. Now what?</b></summary>
+
+Re-run `python scripts/sync_skills.py`, then check the official docs — tool file discovery
+changes between releases:
+[Antigravity skills](https://antigravity.google/docs/skills/) ·
+[Cursor best practices](https://cursor.com/blog/agent-best-practices) ·
+[Claude Code skills](https://code.claude.com/docs/en/skills)
+</details>
+
+---
+
+## 🤝 Contributing
+
+New skill, sharper prompt, better template? PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Edit canonical skills in `.agents/skills/`, run the sync + validate scripts, and open a PR.
+
+If this factory helped your team ship, a ⭐ helps other students find it.
+
+---
+
+## 👨‍💻 Author
+
+Built by **[Navin Karavade](https://github.com/navin-oss)** — AI/ML & backend-focused engineer
+who got tired of 3 AM slide decks and dead demo buttons.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Navin Karavade — use it, fork it, win with it. 🏆
