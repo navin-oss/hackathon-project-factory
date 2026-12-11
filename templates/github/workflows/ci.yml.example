@@ -1,0 +1,18 @@
+# Example CI for a project built with this toolkit.
+# Rename to .github/workflows/ci.yml and replace the commands with your stack's real ones.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # - name: Install dependencies
+      #   run: <your install command>
+      # - name: Lint / type check / test / build
+      #   run: <your commands>
