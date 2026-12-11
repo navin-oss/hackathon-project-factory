@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=Hackathon%20Project%20Factory&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Clone%20it.%20Paste%20one%20prompt.%20Ship%20it.&descSize=18&descAlignY=58" alt="Hackathon Project Factory banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
 # 🏭 Hackathon Project Factory
 
 ### Clone it. Paste one prompt. Ship a complete hackathon project — code, tests, deployment, demo, and slides.
