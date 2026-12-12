@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate the Hackathon Project Factory structure.
 
-Checks required files, the 14 canonical skills (frontmatter name matches the
+Checks required files, the 15 canonical skills (frontmatter name matches the
 folder), synced Cursor/Claude copies, stage prompts, IDE prompts, and
 templates. Exits non-zero and lists every problem it finds.
 
@@ -16,7 +16,7 @@ SKILLS = [
     "project-discovery", "system-architecture", "frontend-design",
     "backend-engineering", "database-design", "ai-ml-integration",
     "github-workflow", "qa-testing", "security-review", "deployment",
-    "presentation-deck", "hackathon-demo", "judge-review", "documentation",
+    "presentation-deck", "hackathon-demo", "judge-review", "documentation", "resource-discovery",
 ]
 REQUIRED = [
     "README.md", "MASTER_PROMPT.md", "AGENTS.md", "CLAUDE.md", "LICENSE",
@@ -31,6 +31,9 @@ REQUIRED = [
     "templates/API_CONTRACT.md", "templates/DEMO_SCRIPT.md",
     "templates/PRESENTATION_OUTLINE.md",
     "scripts/sync_skills.py", "scripts/validate_factory.py",
+    "docs/RESOURCE_HUB.md", "resources/index.html",
+    "resources/STACK_RECIPES.md", "resources/TOOLS_CATALOG.json",
+    "prompts/09_RESOURCE_SELECTION.md",
 ]
 
 

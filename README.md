@@ -11,7 +11,7 @@
 ### Clone it. Paste one prompt. Ship a complete hackathon project — code, tests, deployment, demo, and slides.
 
 An AI-powered hackathon development toolkit for **Google Antigravity**, **Cursor**, and **Claude Code**.
-One shared instruction system: a master prompt, 8 stage prompts, and 14 reusable agent skills —
+One shared instruction system: a master prompt, 8 stage prompts, 15 reusable agent skills, and a 153-tool Resource Hub —
 so every AI tool builds to the same standard, instead of one giant prompt trying to do everything.
 
 [![Validate factory](https://github.com/navin-oss/hackathon-project-factory/actions/workflows/validate.yml/badge.svg)](https://github.com/navin-oss/hackathon-project-factory/actions/workflows/validate.yml)
@@ -22,13 +22,15 @@ so every AI tool builds to the same standard, instead of one giant prompt trying
 ![Google Antigravity](https://img.shields.io/badge/Google%20Antigravity-supported-4285F4?logo=google&logoColor=white)
 ![Cursor](https://img.shields.io/badge/Cursor-supported-000000?logo=cursor&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-supported-D97757?logo=anthropic&logoColor=white)
-![Skills](https://img.shields.io/badge/agent%20skills-14-8A2BE2)
+![Skills](https://img.shields.io/badge/agent%20skills-15-8A2BE2)
+![Resources](https://img.shields.io/badge/resource%20hub-153%20tools-2563eb)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **[⚡ Quick Start](#-quick-start-60-seconds)** ·
-**[🧠 The 14 Skills](#-the-14-skills)** ·
+**[🧠 The 15 Skills](#-the-15-skills)** ·
+**[🧰 Resource Hub](docs/RESOURCE_HUB.md)** ·
 **[📋 Stage Prompts](#-copy-paste-stage-prompts)** ·
-**[🗂️ Repo Map](#️-repository-map)** ·
+**[🗂️ Repo Map](#-repository-map)** ·
 **[❓ FAQ](#-faq)**
 
 </div>
@@ -117,15 +119,16 @@ Not one mega-prompt — a **shared instruction system**:
 - 📄 **Brief** — the single source of truth for your hackathon
 - 🧭 **[Master prompt](MASTER_PROMPT.md)** — orchestrates the full lifecycle in milestones
 - 📋 **Stage prompts** — copy-paste prompts when you only need one phase
-- 🧠 **Skills** — 14 specialist `SKILL.md` workflows the agent loads per phase
+- 🧠 **Skills** — 15 specialist `SKILL.md` workflows the agent loads per phase
+- 🧰 **[Resource Hub](docs/RESOURCE_HUB.md)** — 153 curated tools in 13 categories, a searchable portal, starter stack recipes, and a machine-readable catalog so the agent picks tools from evidence, not memory
 - 🔀 **IDE adapters** — thin native layers so Antigravity, Cursor, and Claude Code follow identical standards
 - ✅ **Validation** — a script + CI that checks structure and skill sync on every push
 
-More detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) · [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md)
+More detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) · [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md) · [docs/RESOURCE_HUB.md](docs/RESOURCE_HUB.md)
 
 ---
 
-## 🧠 The 14 skills
+## 🧠 The 15 skills
 
 Each skill is a self-contained `SKILL.md` with inputs, workflow, deliverables, quality checks, and guardrails.
 Canonical copies live in [`.agents/skills/`](.agents/skills/) and are mirrored to `.cursor/skills/` and `.claude/skills/`.
@@ -146,6 +149,7 @@ Canonical copies live in [`.agents/skills/`](.agents/skills/) and are mirrored t
 | 12 | 🎤 [`hackathon-demo`](.agents/skills/hackathon-demo/SKILL.md) | Demo script, rehearsal, fallback plan |
 | 13 | 🏆 [`judge-review`](.agents/skills/judge-review/SKILL.md) | Rubric scoring, top weaknesses, ranked fixes |
 | 14 | 📚 [`documentation`](.agents/skills/documentation/SKILL.md) | README, architecture/API docs that match reality |
+| 15 | 🧰 [`resource-discovery`](.agents/skills/resource-discovery/SKILL.md) | Pick the smallest stack from the 153-tool Resource Hub |
 
 ---
 
@@ -164,11 +168,32 @@ Don't need the full factory run? Grab one phase at a time:
 | 📊 Generate PPTX + pitch package | [`prompts/06_PRESENTATION_AND_PITCH.md`](prompts/06_PRESENTATION_AND_PITCH.md) |
 | 🚀 Deploy it | [`prompts/07_DEPLOYMENT.md`](prompts/07_DEPLOYMENT.md) |
 | 🏆 Review like a judge | [`prompts/08_JUDGE_REVIEW.md`](prompts/08_JUDGE_REVIEW.md) |
+| 🧰 Choose tools / stack | [`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) |
 
 Plus ready-to-fill [templates](templates/): project brief, acceptance criteria, API contract,
 demo script, presentation outline, README, architecture, and decision log.
 
 ---
+
+---
+
+## 🧰 Resource Hub
+
+**First hackathon? Start here.** 153 curated tools in 13 categories — AI APIs, frontend, backend,
+databases, deployment, testing, datasets, slides, and learning — each with what it is best for,
+its official link, and whether it is local, self-hosted, or hosted.
+
+You do **not** need 153 tools. You need about five. The hub gets you there three ways:
+
+| If you are… | Go to |
+|---|---|
+| 🆕 A beginner who does not know tool names yet | [Resource Hub — "I need to…" table](docs/RESOURCE_HUB.md) |
+| 🔍 Comparing options for one job | [Searchable Resource Portal](resources/index.html) |
+| 🍳 Copying a whole proven stack | [Starter stack recipes](resources/STACK_RECIPES.md) |
+| 🤖 Letting the AI agent choose | [`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) + [`resources/TOOLS_CATALOG.json`](resources/TOOLS_CATALOG.json) |
+
+> ⚠️ Free tiers, quotas, and licenses change. The hub links official docs for every tool —
+> verify current limits there before committing, and record your pick in `docs/DECISIONS.md`.
 
 ## 🛡️ Operating rules
 
@@ -193,14 +218,15 @@ These are baked into [`AGENTS.md`](AGENTS.md) and every skill:
 ├── AGENTS.md                  # shared instructions for every agent
 ├── CLAUDE.md                  # Claude Code entry point
 ├── ide-prompts/               # copy-paste starters: Antigravity · Cursor · Claude Code
-├── prompts/                   # 8 stage prompts (plan → judge review)
-├── .agents/skills/            # 14 canonical skills (Antigravity reads these)
+├── prompts/                   # 8 stage prompts + tool-selection prompt
+├── resources/                 # searchable portal · stack recipes · tools catalog (JSON)
+├── .agents/skills/            # 15 canonical skills (Antigravity reads these)
 ├── .agents/rules/             # Antigravity workspace rules
 ├── .cursor/rules/ + skills/   # Cursor rules + synced skills
 ├── .claude/skills/            # synced Claude Code skills
 ├── templates/                 # brief, API contract, demo, deck, README, …
 ├── examples/                  # a filled-in example brief
-├── docs/                      # how it works · tool comparison
+├── docs/                      # how it works · tool comparison · Resource Hub (153 tools)
 └── scripts/
     ├── sync_skills.py         # mirror canonical skills to Cursor/Claude
     └── validate_factory.py    # verify structure + sync (also runs in CI)
@@ -211,7 +237,7 @@ These are baked into [`AGENTS.md`](AGENTS.md) and every skill:
 ## ❓ FAQ
 
 <details>
-<summary><b>Do I need all 14 skills at once?</b></summary>
+<summary><b>Do I need all 15 skills at once?</b></summary>
 
 No. The agent loads the skill matching the current phase — planning, frontend, backend, testing, slides.
 You just paste one starter prompt and approve the plan.
@@ -251,6 +277,15 @@ changes between releases:
 </details>
 
 ---
+
+<details>
+<summary><b>Which tools should my team use?</b></summary>
+
+Start from a [starter stack recipe](resources/STACK_RECIPES.md), then check alternatives in the
+[Resource Hub](docs/RESOURCE_HUB.md). Or paste
+[`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) and let the agent recommend
+the smallest stack from the catalog — with fallbacks, not hype.
+</details>
 
 ## 🤝 Contributing
 
