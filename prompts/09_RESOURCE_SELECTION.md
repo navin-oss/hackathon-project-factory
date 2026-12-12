@@ -4,13 +4,12 @@ Use this before coding, when the team is arguing about tools instead of building
 It reads the curated catalog instead of guessing from memory.
 
 ```text
-Read PROJECT_BRIEF.md, AGENTS.md, docs/RESOURCE_HUB.md, and resources/TOOLS_CATALOG.json.
-Also skim resources/STACK_RECIPES.md.
+Read PROJECT_BRIEF.md, AGENTS.md, and resources/RESOURCE_HUB.md (including its starter stacks).
 
 Task: recommend the smallest stack that can ship this project before the deadline.
 
 Rules:
-1. Start from the closest starter stack recipe. Deviate only with a stated reason.
+1. Start from the closest starter stack in the Resource Hub. Deviate only with a stated reason.
 2. For each layer (frontend, backend, database/auth, AI/model, deployment, testing),
    give ONE default pick from the catalog, plus at most 2 alternatives.
 3. For every pick state: the job it solves, why it fits this team and deadline,

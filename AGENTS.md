@@ -30,7 +30,7 @@ Ask only questions that block a sound implementation. If a detail is non-critica
 
 ## Engineering standards
 
-- Before proposing external services, consult `docs/RESOURCE_HUB.md` / `resources/TOOLS_CATALOG.json` when present and pick the smallest suitable set of tools.
+- Before proposing external services, consult `resources/RESOURCE_HUB.md` when present and pick the smallest suitable set of tools.
 - Prefer a simple, modular architecture over premature microservices.
 - Use supported, maintained dependencies. Verify current installation and API usage against official documentation when uncertain.
 - Pin or constrain important dependency versions using the project's package manager.

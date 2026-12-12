@@ -31,9 +31,7 @@ REQUIRED = [
     "templates/API_CONTRACT.md", "templates/DEMO_SCRIPT.md",
     "templates/PRESENTATION_OUTLINE.md",
     "scripts/sync_skills.py", "scripts/validate_factory.py",
-    "docs/RESOURCE_HUB.md", "resources/index.html",
-    "resources/STACK_RECIPES.md", "resources/TOOLS_CATALOG.json",
-    "prompts/09_RESOURCE_SELECTION.md",
+    "resources/RESOURCE_HUB.md", "prompts/09_RESOURCE_SELECTION.md",
 ]
 
 

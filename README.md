@@ -28,7 +28,7 @@ so every AI tool builds to the same standard, instead of one giant prompt trying
 
 **[⚡ Quick Start](#-quick-start-60-seconds)** ·
 **[🧠 The 15 Skills](#-the-15-skills)** ·
-**[🧰 Resource Hub](docs/RESOURCE_HUB.md)** ·
+**[🧰 Resource Hub](resources/RESOURCE_HUB.md)** ·
 **[📋 Stage Prompts](#-copy-paste-stage-prompts)** ·
 **[🗂️ Repo Map](#-repository-map)** ·
 **[❓ FAQ](#-faq)**
@@ -120,11 +120,10 @@ Not one mega-prompt — a **shared instruction system**:
 - 🧭 **[Master prompt](MASTER_PROMPT.md)** — orchestrates the full lifecycle in milestones
 - 📋 **Stage prompts** — copy-paste prompts when you only need one phase
 - 🧠 **Skills** — 15 specialist `SKILL.md` workflows the agent loads per phase
-- 🧰 **[Resource Hub](docs/RESOURCE_HUB.md)** — 153 curated tools in 13 categories, a searchable portal, starter stack recipes, and a machine-readable catalog so the agent picks tools from evidence, not memory
+- 🧰 **[Resource Hub](resources/RESOURCE_HUB.md)** — 153 curated tools in 13 categories plus copy-one starter stacks, so the agent picks tools from evidence, not memory
 - 🔀 **IDE adapters** — thin native layers so Antigravity, Cursor, and Claude Code follow identical standards
 - ✅ **Validation** — a script + CI that checks structure and skill sync on every push
 
-More detail: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) · [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md) · [docs/RESOURCE_HUB.md](docs/RESOURCE_HUB.md)
 
 ---
 
@@ -187,10 +186,9 @@ You do **not** need 153 tools. You need about five. The hub gets you there three
 
 | If you are… | Go to |
 |---|---|
-| 🆕 A beginner who does not know tool names yet | [Resource Hub — "I need to…" table](docs/RESOURCE_HUB.md) |
-| 🔍 Comparing options for one job | [Searchable Resource Portal](resources/index.html) |
-| 🍳 Copying a whole proven stack | [Starter stack recipes](resources/STACK_RECIPES.md) |
-| 🤖 Letting the AI agent choose | [`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) + [`resources/TOOLS_CATALOG.json`](resources/TOOLS_CATALOG.json) |
+| 🆕 A beginner who does not know tool names yet | [Resource Hub — "I need to…" table](resources/RESOURCE_HUB.md) |
+| 🍳 Copying a whole proven stack | [Starter stacks](resources/RESOURCE_HUB.md#-starter-stacks-copy-one) |
+| 🤖 Letting the AI agent choose | [`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) |
 
 > ⚠️ Free tiers, quotas, and licenses change. The hub links official docs for every tool —
 > verify current limits there before committing, and record your pick in `docs/DECISIONS.md`.
@@ -219,14 +217,13 @@ These are baked into [`AGENTS.md`](AGENTS.md) and every skill:
 ├── CLAUDE.md                  # Claude Code entry point
 ├── ide-prompts/               # copy-paste starters: Antigravity · Cursor · Claude Code
 ├── prompts/                   # 8 stage prompts + tool-selection prompt
-├── resources/                 # searchable portal · stack recipes · tools catalog (JSON)
+├── resources/                 # Resource Hub: 153 tools + starter stacks
 ├── .agents/skills/            # 15 canonical skills (Antigravity reads these)
 ├── .agents/rules/             # Antigravity workspace rules
 ├── .cursor/rules/ + skills/   # Cursor rules + synced skills
 ├── .claude/skills/            # synced Claude Code skills
 ├── templates/                 # brief, API contract, demo, deck, README, …
 ├── examples/                  # a filled-in example brief
-├── docs/                      # how it works · tool comparison · Resource Hub (153 tools)
 └── scripts/
     ├── sync_skills.py         # mirror canonical skills to Cursor/Claude
     └── validate_factory.py    # verify structure + sync (also runs in CI)
@@ -247,7 +244,7 @@ You just paste one starter prompt and approve the plan.
 <summary><b>Which AI tool should I use?</b></summary>
 
 Whichever your team already has — Google Antigravity, Cursor, or Claude Code.
-The skills and standards are identical across all three. See [docs/TOOL_COMPARISON.md](docs/TOOL_COMPARISON.md).
+The skills and standards are identical across all three.
 </details>
 
 <details>
@@ -281,8 +278,8 @@ changes between releases:
 <details>
 <summary><b>Which tools should my team use?</b></summary>
 
-Start from a [starter stack recipe](resources/STACK_RECIPES.md), then check alternatives in the
-[Resource Hub](docs/RESOURCE_HUB.md). Or paste
+Start from a [starter stack](resources/RESOURCE_HUB.md#-starter-stacks-copy-one), then check alternatives in the
+[Resource Hub](resources/RESOURCE_HUB.md). Or paste
 [`prompts/09_RESOURCE_SELECTION.md`](prompts/09_RESOURCE_SELECTION.md) and let the agent recommend
 the smallest stack from the catalog — with fallbacks, not hype.
 </details>

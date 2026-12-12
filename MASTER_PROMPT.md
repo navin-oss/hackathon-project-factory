@@ -17,7 +17,7 @@ FIRST: UNDERSTAND THE PROJECT
 
 PRODUCT AND ARCHITECTURE
 6. Design the smallest credible product that proves the core value. Prioritize the highest-scoring judging criteria and the critical user journey.
-7. Choose a maintainable stack based on the brief, team skills, deadline, deployment constraints, and cost. Consult `docs/RESOURCE_HUB.md`, `resources/TOOLS_CATALOG.json`, and `resources/STACK_RECIPES.md` before proposing external services; start from the closest starter recipe. Do not force a preferred stack when the brief specifies another.
+7. Choose a maintainable stack based on the brief, team skills, deadline, deployment constraints, and cost. Consult `resources/RESOURCE_HUB.md` before proposing external services; start from the closest starter stack. Do not force a preferred stack when the brief specifies another.
 8. Prefer a modular monolith over microservices unless independent scaling or deployment is genuinely needed.
 9. Define system context, components, data flow, entities, API contracts, authentication/authorization, and external dependencies before parallel implementation.
 10. Create docs/ARCHITECTURE.md, docs/API.md (if APIs exist), docs/DECISIONS.md, and a milestone checklist.

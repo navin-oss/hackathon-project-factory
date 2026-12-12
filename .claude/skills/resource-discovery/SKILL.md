@@ -9,8 +9,8 @@ description: Chooses the smallest suitable stack from the curated Resource Hub c
 Completed brief, team skills, deadline, budget, deployment constraints, data-privacy limits.
 
 ## Workflow
-1. Read `docs/RESOURCE_HUB.md`, `resources/TOOLS_CATALOG.json`, and `resources/STACK_RECIPES.md` before proposing any external service.
-2. Start from the closest starter stack recipe. Deviate only with a stated reason.
+1. Read `resources/RESOURCE_HUB.md` (including its starter stacks) before proposing any external service.
+2. Start from the closest starter stack in the Resource Hub. Deviate only with a stated reason.
 3. Map each requirement to the smallest suitable set of tools: one frontend, one backend, one primary database, one model provider, one deployment path, unless a real requirement justifies more.
 4. For important choices give one default pick plus at most 2–3 viable alternatives, with trade-offs.
 5. Verify official docs and current pricing/limits on the day of implementation. Never invent quotas, model names, or features; link the official page from the catalog.
@@ -21,7 +21,7 @@ Completed brief, team skills, deadline, budget, deployment constraints, data-pri
 Stack table (layer -> pick -> why -> fallback) and an updated `docs/DECISIONS.md`.
 
 ## Quality checks
-- Every recommended tool exists in the catalog with an official link.
+- Every recommended tool exists in the Resource Hub with an official link.
 - No tool is added just because it is listed or fashionable.
 - Secrets stay in environment variables; no key is committed or pasted into chat.
 - A fallback exists for every external service, especially the AI provider.

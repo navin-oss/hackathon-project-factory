@@ -4,7 +4,6 @@
 Run from the repository root:
     python -m unittest discover -s tests -v
 """
-import json
 import pathlib
 import subprocess
 import sys
@@ -60,23 +59,15 @@ class TestSyncSkills(unittest.TestCase):
                 self.assertEqual(copy.read_text(encoding="utf-8"), expected)
 
 
-class TestResourceCatalog(unittest.TestCase):
-    def test_catalog_matches_hub_and_portal(self):
-        catalog = json.loads((ROOT / "resources" / "TOOLS_CATALOG.json").read_text(encoding="utf-8"))
-        tools = catalog["tools"]
-        self.assertEqual(catalog["tool_count"], len(tools))
-        self.assertGreaterEqual(len(tools), 150)
-        self.assertEqual(len({t["name"].lower() for t in tools}), len(tools), "duplicate tool names")
-        hub = (ROOT / "docs" / "RESOURCE_HUB.md").read_text(encoding="utf-8")
-        portal = (ROOT / "resources" / "index.html").read_text(encoding="utf-8")
-        for tool in tools:
-            self.assertIn(tool["name"], hub)
-            self.assertIn(tool["url"], hub)
-            self.assertIn(tool["name"], portal)
-        for rel in ("resources/STACK_RECIPES.md", "prompts/09_RESOURCE_SELECTION.md",
+class TestResourceHub(unittest.TestCase):
+    def test_hub_is_complete(self):
+        hub = (ROOT / "resources" / "RESOURCE_HUB.md").read_text(encoding="utf-8")
+        rows = [line for line in hub.splitlines() if line.startswith("| **")]
+        self.assertGreaterEqual(len(rows), 150, "Resource Hub should list 150+ tools")
+        self.assertIn("Starter stacks", hub)
+        for rel in ("prompts/09_RESOURCE_SELECTION.md",
                     ".agents/skills/resource-discovery/SKILL.md"):
             self.assertTrue((ROOT / rel).is_file(), f"missing {rel}")
-
 
 if __name__ == "__main__":
     unittest.main()
