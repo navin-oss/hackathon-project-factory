@@ -224,10 +224,62 @@ These are baked into [`AGENTS.md`](AGENTS.md) and every skill:
 ├── .claude/skills/            # synced Claude Code skills
 ├── templates/                 # brief, API contract, demo, deck, README, …
 ├── examples/                  # a filled-in example brief
-└── scripts/
-    ├── sync_skills.py         # mirror canonical skills to Cursor/Claude
-    └── validate_factory.py    # verify structure + sync (also runs in CI)
+├── scripts/                   # helper tools: sync skills + check the repo (explained below)
+└── tests/                     # tests that prove the scripts work
 ```
+
+
+### 🆕 New here? What each folder means, in plain English
+
+You only need to touch **three** things: `templates/PROJECT_BRIEF.md` (copy it, fill it),
+one starter prompt from `ide-prompts/`, and your AI tool. Everything else works in the background.
+
+| Folder / file | What it is | Do you need to touch it? |
+|---|---|---|
+| `templates/` | Ready-made forms: project brief, API contract, demo script, deck outline | ✅ Yes — copy `PROJECT_BRIEF.md` and fill it in |
+| `ide-prompts/` | Copy-paste starter prompts for Antigravity, Cursor, Claude Code | ✅ Yes — paste one into your AI tool |
+| `prompts/` | Copy-paste prompts for one phase at a time (plan, frontend, deploy…) | Optional — only if you want one phase |
+| `resources/` | [Resource Hub](resources/RESOURCE_HUB.md): 153 tools + starter stacks | Optional — when choosing tools |
+| `examples/` | A filled-in example brief, so you can see what "good" looks like | Optional — read it first if stuck |
+| `MASTER_PROMPT.md` | The full end-to-end builder prompt | No — your AI tool reads it |
+| `AGENTS.md` / `CLAUDE.md` | Shared rules every AI agent here must follow | No — your AI tool reads them |
+| `.agents/skills/` | The 15 skills (specialist workflows) — the original copies | No — the agent loads them per phase |
+| `.cursor/` / `.claude/` | The same skills, copied where Cursor / Claude Code look for them | No — `scripts/` keeps them in sync |
+| `scripts/` | Two small helper programs (explained next) | Rarely — one command after cloning |
+| `tests/` | Automated tests proving the scripts work | No — CI runs them on every push |
+
+### ⚙️ Why is there a `scripts/` folder?
+
+Two tiny Python programs live there. Think of them as the factory's backstage staff:
+you rarely see them, but they keep everything consistent.
+
+**1. `sync_skills.py` — the photocopy machine 📄**
+
+The 15 skills are written once, in `.agents/skills/`. But Cursor looks for skills in
+`.cursor/skills/` and Claude Code in `.claude/skills/`. This script copies every skill
+to all three places in one command, so all tools always use the same version:
+
+```bash
+python scripts/sync_skills.py     # Windows: py .\scripts\sync_skills.py
+```
+
+Run it once after cloning, and again whenever a skill changes. Without it, you would
+copy 15 files into 3 folders by hand — and one forgotten copy means one tool silently
+uses an outdated skill.
+
+**2. `validate_factory.py` — the quality checker ✅**
+
+This script checks that the repository is complete and consistent: required files exist,
+all 15 skills are present, and the Cursor/Claude copies match the originals.
+GitHub Actions runs it (plus the tests in `tests/`) on every push — that is what the
+green **Validate factory** badge at the top of this README means.
+
+```bash
+python scripts/validate_factory.py
+```
+
+If it prints `Validation passed`, the factory is intact. If a file was deleted or a
+skill copy is stale, it lists exactly what is wrong instead of failing silently later.
 
 ---
 
